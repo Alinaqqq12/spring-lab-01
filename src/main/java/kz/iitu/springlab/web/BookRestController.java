@@ -189,8 +189,8 @@ public class BookRestController {
             )
             @PathVariable Long id
     ) {
-        Book book = service.requireById(id);
-        return ResponseEntity.ok(mapper.toResponse(book));
+        BookResponse book = service.byId(id);
+        return ResponseEntity.ok(book);
     }
 
     @Operation(summary = "Create a new book")
@@ -314,3 +314,4 @@ public class BookRestController {
                 );
     }
 }
+

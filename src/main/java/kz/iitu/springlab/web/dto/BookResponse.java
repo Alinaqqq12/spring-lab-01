@@ -1,8 +1,8 @@
-
 package kz.iitu.springlab.web.dto;
 
 import kz.iitu.springlab.web.Genre;
 import java.time.Instant;
+import java.io.Serializable;
 
 public record BookResponse(
         Long id,
@@ -11,5 +11,5 @@ public record BookResponse(
         int year,
         Genre genre,
         Instant createdAt
-) {
+) implements Serializable {
 }

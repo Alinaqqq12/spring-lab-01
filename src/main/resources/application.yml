@@ -1,7 +1,30 @@
-
+﻿
 spring:
   application:
     name: spring-lab
+
+
+  # Lab 13: Redis
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # Lab 13: Async and Scheduling
+  task:
+    execution:
+      thread-name-prefix: async-
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 50
+    scheduling:
+      thread-name-prefix: sched-
 
   # Lab 09: PostgreSQL database
   datasource:
@@ -53,4 +76,5 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,env,configprops,conditions
+        include: health,env,configprops,conditions,caches
+
