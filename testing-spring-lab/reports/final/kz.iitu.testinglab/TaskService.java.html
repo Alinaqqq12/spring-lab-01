@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">testing-spring-lab</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.testinglab</a> &gt; <span class="el_source">TaskService.java</span></div><h1>TaskService.java</h1><pre class="source lang-java linenums">package kz.iitu.testinglab;
+
+import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import java.util.List;
+import java.util.NoSuchElementException;
+
+@Service
+public class TaskService {
+
+    private final TaskRepository repository;
+
+<span class="fc" id="L14">    public TaskService(TaskRepository repository) {</span>
+<span class="fc" id="L15">        this.repository = repository;</span>
+<span class="fc" id="L16">    }</span>
+
+    public Task create(String title) {
+<span class="fc bfc" id="L19" title="All 4 branches covered.">        if (title == null || title.isBlank()) {</span>
+<span class="fc" id="L20">            throw new IllegalArgumentException(</span>
+                &quot;Task title must not be empty&quot;
+            );
+        }
+
+<span class="fc" id="L25">        return repository.save(new Task(title));</span>
+    }
+
+    public Task findById(Long id) {
+<span class="fc" id="L29">        return repository.findById(id)</span>
+<span class="fc" id="L30">            .orElseThrow(() -&gt; new NoSuchElementException(</span>
+                &quot;Task not found: &quot; + id
+            ));
+    }
+
+    public List&lt;Task&gt; findAll() {
+<span class="fc" id="L36">        return repository.findAll();</span>
+    }
+
+    public Page&lt;Task&gt; findAll(Pageable pageable) {
+<span class="fc" id="L40">        return repository.findAll(pageable);</span>
+    }
+
+    public Task updateCompleted(Long id, boolean completed) {
+<span class="fc" id="L44">        Task task = findById(id);</span>
+<span class="fc" id="L45">        task.setCompleted(completed);</span>
+<span class="fc" id="L46">        return repository.save(task);</span>
+    }
+
+    public void delete(Long id) {
+<span class="fc" id="L50">        Task task = findById(id);</span>
+<span class="fc" id="L51">        repository.delete(task);</span>
+<span class="fc" id="L52">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
