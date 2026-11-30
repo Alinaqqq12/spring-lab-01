@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="ru"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaskController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">testing-spring-lab</a> &gt; <a href="index.source.html" class="el_package">kz.iitu.testinglab</a> &gt; <span class="el_source">TaskController.java</span></div><h1>TaskController.java</h1><pre class="source lang-java linenums">package kz.iitu.testinglab;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+import java.util.NoSuchElementException;
+
+@RestController
+@RequestMapping(&quot;/api/tasks&quot;)
+public class TaskController {
+
+    private final TaskService service;
+
+<span class="fc" id="L19">    public TaskController(TaskService service) {</span>
+<span class="fc" id="L20">        this.service = service;</span>
+<span class="fc" id="L21">    }</span>
+
+<span class="fc" id="L23">    public record CreateTaskRequest(</span>
+        @NotBlank String title
+    ) {}
+
+<span class="fc" id="L27">    public record UpdateTaskRequest(</span>
+        @NotNull Boolean completed
+    ) {}
+
+    @GetMapping
+    public List&lt;Task&gt; findAll() {
+<span class="fc" id="L33">        return service.findAll();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public Task findById(@PathVariable Long id) {
+<span class="fc" id="L38">        return service.findById(id);</span>
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Task create(
+            @Valid @RequestBody CreateTaskRequest request) {
+<span class="fc" id="L45">        return service.create(request.title());</span>
+    }
+
+    @PatchMapping(&quot;/{id}&quot;)
+    public Task updateCompleted(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateTaskRequest request) {
+<span class="fc" id="L52">        return service.updateCompleted(id, request.completed());</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+<span class="fc" id="L58">        service.delete(id);</span>
+<span class="fc" id="L59">    }</span>
+
+    @ExceptionHandler(NoSuchElementException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map&lt;String, String&gt; handleNotFound(
+            NoSuchElementException exception) {
+<span class="fc" id="L65">        return Map.of(&quot;error&quot;, exception.getMessage());</span>
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map&lt;String, String&gt; handleBadRequest(
+            IllegalArgumentException exception) {
+<span class="nc" id="L72">        return Map.of(&quot;error&quot;, exception.getMessage());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
